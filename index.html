@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENTHRA GAMING HUB · weka game zako</title>
+    <!-- font awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        body {
+            background: #0c0b14;
+            background-image: radial-gradient(circle at 20% 30%, #1f1b33 0%, #05030a 90%);
+            min-height: 100vh;
+            color: #e5e5e5;
+        }
+
+        /* scrollbar gaming style */
+        ::-webkit-scrollbar {
+            width: 10px;
+            background: #1a1726;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e51b4b;
+            border-radius: 8px;
+            box-shadow: inset 0 0 8px #ff80a5;
+        }
+
+        /* NAV / HEADER */
+        .navbar {
+            background: rgba(8, 6, 16, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid #e51b4b;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 15px 25px -10px #00000080;
+        }
+
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #f4306c, #b76eff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px #ff2b6b80;
+        }
+        .logo span {
+            font-size: 1.2rem;
+            background: #222029;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            color: #d5d0ff;
+            margin-left: 10px;
+            border: 1px solid #ff3b6f;
+        }
+
+        .user-area {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+        .user-area button {
+            background: transparent;
+            border: 2px solid #ff3068;
+            color: white;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 0 15px #ff306850;
+        }
+        .user-area button:hover {
+            background: #ff3068;
+            box-shadow: 0 0 30px #ff3068;
+            transform: scale(1.02);
+        }
+
+        /* main container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* SECTION LOGIN FORM (default visible) */
+        .login-section {
+            background: rgba(18, 15, 30, 0.8);
+            backdrop-filter: blur(6px);
+            border: 1px solid #523c6e;
+            border-radius: 50px 20px 50px 20px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 30px 40px -10px black;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .login-section h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(145deg, #f06, #9b4dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            border-left: 10px solid #e51b4b;
+            padding-left: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.8rem;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #beb3f0;
+            letter-spacing: 0.5px;
+        }
+        .input-group input {
+            width: 100%;
+            background: #131022;
+            border: 2px solid #362c4a;
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            color: white;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #ff4770;
+            box-shadow: 0 0 20px #ff3068;
+        }
+
+        .login-btn {
+            background: #e51b4b;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.6rem;
+            padding: 1rem 2rem;
+            width: 100%;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #780c28, 0 15px 30px #e51b4b70;
+            transition: 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .login-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #780c28, 0 15px 30px #e51b4b70;
+        }
+
+        /* ADMIN DASHBOARD (hidden default, appears after login + admin pwd) */
+        .admin-dashboard {
+            background: rgba(26, 20, 40, 0.9);
+            backdrop-filter: blur(8px);
+            border: 3px solid #f1627c;
+            border-radius: 60px 60px 30px 30px;
+            padding: 2rem 2.5rem;
+            margin: 3rem 0;
+            box-shadow: 0 0 50px #ff3860, inset 0 0 20px #a04370;
+            display: none; /* hidden by default */
+        }
+
+        .admin-dashboard.visible {
+            display: block;
+            animation: glitch 0.3s ease;
+        }
+        @keyframes glitch {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 3px dashed #ff5777;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .admin-header h3 {
+            font-size: 2.5rem;
+            background: linear-gradient(145deg, gold, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .admin-header i {
+            font-size: 2.5rem;
+            color: gold;
+            filter: drop-shadow(0 0 8px cyan);
+        }
+        .admin-header .badge {
+            background: #511c2b;
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            border: 1px solid #ff6d97;
+        }
+
+        /* form ya kupost game */
+        .post-game-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem;
+            background: #1d1730;
+            padding: 2rem;
+            border-radius: 40px;
+            margin-bottom: 2.5rem;
+            border: 1px solid #bc4e77;
+        }
+        .post-game-form .full-width {
+            grid-column: 1 / -1;
+        }
+        .post-game-form input, .post-game-form textarea {
+            background: #0f0c1a;
+            border: 2px solid #4d365c;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .post-game-form textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+        .post-game-form button {
+            background: #a12b9b;
+            border: none;
+            padding: 1.2rem 2rem;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: white;
+            box-shadow: 0 7px 0 #571f54;
+            cursor: pointer;
+            transition: 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .post-game-form button:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #571f54;
+        }
+
+        /* game cards grid */
+        .games-grid {
+            display: flex;
+            flex-direction: column;
+            margin-top: 3rem;
+        }
+        .games-grid h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 12px solid #ff3c6c;
+            padding-left: 1.5rem;
+            color: #f0dbff;
+        }
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .game-card {
+            background: #1f1935;
+            border-radius: 35px 35px 25px 25px;
+            overflow: hidden;
+            border: 2px solid #ff476c;
+            box-shadow: 0 15px 30px -10px #000c, 0 0 0px 2px #ff8aa6 inset;
+            transition: 0.25s;
+        }
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: gold;
+            box-shadow: 0 30px 40px -5px #ff1493;
+        }
+        .game-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #2f2553;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #ffffff40;
+            border-bottom: 3px solid #f85;
+        }
+        .game-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .game-info {
+            padding: 1.5rem;
+        }
+        .game-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .game-info p {
+            color: #cbc2e0;
+            margin: 0.8rem 0;
+            word-break: break-word;
+        }
+        .game-link {
+            display: inline-block;
+            background: #e51b4b;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 0.8rem;
+            border: 2px solid #ffb2c7;
+        }
+        .delete-btn {
+            background: #3a2636;
+            border: none;
+            color: #ffa9be;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            border: 1px solid red;
+        }
+        .delete-btn:hover {
+            background: #b11b3e;
+            color: white;
+        }
+
+        /* footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.2rem;
+            color: #7e6b9b;
+            border-top: 2px solid #e51b4b40;
+        }
+
+        /* status messages */
+        .admin-note {
+            background: #130f20;
+            padding: 1.2rem;
+            border-radius: 60px;
+            color: #a7e0ff;
+            border: 2px solid gold;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">ZENTHRA <span>GAMING HUB</span></div>
+        <div class="user-area">
+            <button id="logoutBtn" style="display: none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- SECTION: LOGIN (name, email, password) -->
+        <div id="loginSection" class="login-section">
+            <h2><i class="fas fa-dragon"></i> Ingia kwenye ZENTHRA</h2>
+            <div class="input-group">
+                <label><i class="fas fa-user"></i> Jina lako</label>
+                <input type="text" id="loginName" placeholder="mfano: Rehema Gamer" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-envelope"></i> Barua pepe</label>
+                <input type="email" id="loginEmail" placeholder="gamer@zenthra.com">
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-lock"></i> Nenosiri</label>
+                <input type="password" id="loginPassword" placeholder="••••••••">
+            </div>
+            <button class="login-btn" id="loginBtn"><i class="fas fa-gamepad"></i> INGIA</button>
+            <p style="margin-top: 1.5rem; color: #b5a7d9; text-align: center;">
+                <i class="fas fa-crown" style="color: gold;"></i> 
+                Admin password ya kuactivate dashboard: <strong style="background: #2a1e3a; padding:0.3rem 1rem; border-radius: 30px;">ZENTHRA</strong>
+            </p>
+        </div>
+
+        <!-- ADMIN DASHBOARD (visible only baada ya login + admin password) -->
+        <div id="adminDashboard" class="admin-dashboard">
+            <div class="admin-header">
+                <i class="fas fa-user-shield"></i>
+                <h3>ADMIN DASHBOARD</h3>
+                <span class="badge"><i class="fas fa-key"></i> ZENTHRA mode</span>
+            </div>
+            <div class="admin-note">
+                ✦ <strong>Weka game mpya:</strong> jaza picha URL, maelezo na link ya game ✦
+            </div>
+            <!-- Form ya kupost game -->
+            <div class="post-game-form">
+                <input type="text" id="gameTitle" placeholder="Jina la game (Minecraft, PUBG ...)">
+                <input type="url" id="gameImage" placeholder="URL ya picha (https://...)">
+                <div class="full-width">
+                    <textarea id="gameDesc" rows="2" placeholder="Maelezo mafupi ya game ..."></textarea>
+                </div>
+                <div class="full-width">
+                    <input type="url" id="gameLink" placeholder="Link ya game ( https:// playstore / steam ... )">
+                </div>
+                <div class="full-width">
+                    <button id="postGameBtn"><i class="fas fa-plus-circle"></i> POST GAME</button>
+                </div>
+            </div>
+            <p style="color:#cfa0ff;"><i class="fas fa-trash-alt"></i> Bonyeza kwenye "futa" kuondoa game kwenye orodha.</p>
+        </div>
+
+        <!-- GAMES GRID - Magem yataonekana hapa -->
+        <div class="games-grid">
+            <h2><i class="fas fa-joystick"></i> Magem zilizopostiwa</h2>
+            <div id="gameCardContainer" class="card-container">
+                <!-- games zitaingizwa na javascript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <i class="fas fa-skull"></i> ZENTHRA GAMING HUB · weka game, shiriki na wenzako <i class="fas fa-dice-d6"></i>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- DATA ----------
+            let games = [
+                {
+                    title: "GOD OF WAR RAGNAROK",
+                    image: "https://i.pinimg.com/736x/3d/11/9b/3d119bfc56a126748ecc49620402aa6f.jpg",
+                    desc: "Kratos na Atreus wanapambana na nguvu za Asgard. Hadithi kali!",
+                    link: "https://www.playstation.com/games/god-of-war-ragnarok/"
+                },
+                {
+                    title: "MINECRAFT",
+                    image: "https://i.pinimg.com/736x/36/3e/6c/363e6c1689122cfa4c7e85c9e8af2847.jpg",
+                    desc: "Jenga, chimba, survive. Ulimwengu usio na mwisho.",
+                    link: "https://www.minecraft.net/"
+                },
+                {
+                    title: "EA FC 25",
+                    image: "https://i.pinimg.com/736x/5b/57/97/5b57971c19a1f31c94e2c8a9320b1466.jpg",
+                    desc: "Mchezo wa mpira motomoto. Ultimate team, career mode.",
+                    link: "https://www.ea.com/games/ea-sports-fc"
+                }
+            ];
+
+            // DOM elements
+            const loginSection = document.getElementById('loginSection');
+            const adminDashboard = document.getElementById('adminDashboard');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginName = document.getElementById('loginName');
+            const loginEmail = document.getElementById('loginEmail');
+            const loginPassword = document.getElementById('loginPassword');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const postGameBtn = document.getElementById('postGameBtn');
+            const gameTitle = document.getElementById('gameTitle');
+            const gameImage = document.getElementById('gameImage');
+            const gameDesc = document.getElementById('gameDesc');
+            const gameLink = document.getElementById('gameLink');
+            const gameContainer = document.getElementById('gameCardContainer');
+
+            // state: ameingia? na ni admin?
+            let loggedIn = false;           // login form yoyote (name,email,password)
+            let adminActivated = false;     // password ZENTHRA
+
+            // FUNC: render games
+            function renderGames() {
+                if (!gameContainer) return;
+                let html = '';
+                games.forEach((game, index) => {
+                    html += `
+                        <div class="game-card" data-index="${index}">
+                            <div class="game-img">
+                                <img src="${game.image}" alt="${game.title}" onerror="this.src='https://via.placeholder.com/400x200?text=GAME+IMAGE';">
+                            </div>
+                            <div class="game-info">
+                                <h3>${game.title}</h3>
+                                <p>${game.desc}</p>
+                                <a href="${game.link}" target="_blank" class="game-link"><i class="fas fa-play"></i> CHEZA</a>
+                    `;
+                    // kama admin ameactivate, show delete button
+                    if (adminActivated) {
+                        html += `<br><button class="delete-btn" data-index="${index}"><i class="fas fa-trash"></i> futa game</button>`;
+                    }
+                    html += `</div></div>`;
+                });
+                gameContainer.innerHTML = html || '<p style="color:white;">Hakuna game bado. weka game mpya kama admin.</p>';
+
+                // attach delete events ikiwa admin activated
+                if (adminActivated) {
+                    document.querySelectorAll('.delete-btn').forEach(btn => {
+                        btn.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const idx = this.getAttribute('data-index');
+                            if (idx !== null) {
+                                games.splice(idx, 1);
+                                renderGames();     // re-render
+                            }
+                        });
+                    });
+                }
+            }
+
+            // check kama admin anaweza kuona dashboard (based on adminActivated)
+            function updateAdminVisibility() {
+                if (adminActivated && loggedIn) {
+                    adminDashboard.classList.add('visible');
+                } else {
+                    adminDashboard.classList.remove('visible');
+                }
+                renderGames();  // refresh buttons (delete) kuonekana au kutokuwepo
+            }
+
+            // LOGIN handler
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const name = loginName.value.trim();
+                const email = loginEmail.value.trim();
+                const pwd = loginPassword.value.trim();
+
+                if (name === '' || email === '' || pwd === '') {
+                    alert('Tafadhali jaza name, email na password.');
+                    return;
+                }
+
+                // set loggedIn = true
+                loggedIn = true;
+
+                // check kama password ni "ZENTHRA" (admin activation)
+                if (pwd === 'ZENTHRA') {
+                    adminActivated = true;
+                    alert(`Karibu Admin ${name}! Unaweza post games sasa.`);
+                } else {
+                    adminActivated = false;
+                    alert(`Karibu ${name}, umefanikiwa kuingia. Ikiwa ungependa kuwa admin tumia password ZENTHRA.`);
+                }
+
+                // ficha login section baada ya kuingia? tufanye ionekane au tuseme? 
+                // tushike lakini tupunguze prominence, tutaacha ione ili wengine waweze login tena.
+                // badala yake tuweke message au tufanye login section kuwa ndogo? 
+                // kwa urahisi tutaacha visible ila tukumbushe.
+                loginSection.style.opacity = '0.7'; 
+                // update visibility ya dashboard
+                updateAdminVisibility();
+
+                // show logout button
+                logoutBtn.style.display = 'inline-flex';
+            });
+
+            // logout
+            logoutBtn.addEventListener('click', function() {
+                loggedIn = false;
+                adminActivated = false;
+                loginSection.style.opacity = '1';
+                logoutBtn.style.display = 'none';
+                updateAdminVisibility();  // removes admin dashboard
+                // safisha fields
+                loginName.value = '';
+                loginEmail.value = '';
+                loginPassword.value = '';
+                alert('Umetoka nje. Karibu tena.');
+            });
+
+            // POST GAME (admin tu)
+            postGameBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                if (!loggedIn || !adminActivated) {
+                    alert('Lazima uwe admin (password ZENTHRA) ili kupost game.');
+                    return;
+                }
+
+                const title = gameTitle.value.trim();
+                const image = gameImage.value.trim();
+                const desc = gameDesc.value.trim();
+                const link = gameLink.value.trim();
+
+                if (!title || !image || !desc || !link) {
+                    alert('Jaza sehemu zote (jina, picha URL, maelezo na link)');
+                    return;
+                }
+
+                // add new game
+                games.push({
+                    title: title,
+                    image: image,
+                    desc: desc,
+                    link: link
+                });
+
+                // clear form
+                gameTitle.value = '';
+                gameImage.value = '';
+                gameDesc.value = '';
+                gameLink.value = '';
+
+                renderGames();
+            });
+
+            // initial render
+            renderGames();
+
+            // simulate kuangalia kama admin aliwahi login? default hawajalogin
+            // ensure admin dashboard is hidden mwanzoni
+            adminDashboard.classList.remove('visible');
+            logoutBtn.style.display = 'none';
+
+            // bonus: enter key kwenye password inaleta login
+            loginPassword.addEventListener('keypress', (e) => {
+                if(e.key === 'Enter') loginBtn.click();
+            });
+
+            // optional: kuweka placeholder ya ZENTHRA kwenye password
+        })();
+    </script>
+    <!-- onerror image fallback -->
+</body>
+  </html>
